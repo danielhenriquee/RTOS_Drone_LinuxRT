@@ -1,0 +1,70 @@
+Máquina Virtual: 2 núcleos, 8GB RAM
+
+CTRL + ALT + T
+Password: 123
+sudo apt-get update
+sudo apt-get install rt-tests
+
+===========================================================================================
+
+Aplicação 01: Cyclictest
+sudo cyclictest --mlockall --smp --priority=80 --interval=200 --distance=0
+
+Resultado 1.1:
+T: 0(2148)    P:80    I:200    C: 94309    Min:2    Act:  11    Avg:477    Max:14908
+T: 1(2149)    P:80    I:200    C:107753    Min:2    Act: 611    Avg:390    Max: 9569
+
+Resultado 1.2:
+T: 0(2322)    P:80    I:200    C: 49813    Min:2    Act:  37    Avg:465    Max:13830
+T: 1(2323)    P:80    I:200    C: 56162    Min:3    Act:3438    Avg:375    Max: 8589
+
+Resultado 1.3:
+T: 0(2337)    P:80    I:200    C: 25386    Min:3    Act:  43    Avg:496    Max: 8543
+T: 1(2338)    P:80    I:200    C: 27299    Min:3    Act: 238    Avg:426    Max: 5575
+
+===========================================================================================
+
+Aplicação 02: Ptsematest
+sudo ptsematest -a -t -p99 -i100 -d25 -l10000
+
+Resultado 2.1:
+#0 ID2373, P99, CPU0, I100, #1, ID2374, P99. CPU0, Cycles  9783
+#2 ID2375, P98, CPU1, I125, #3, ID2376, P98. CPU1, Cycles 10000
+#1 -> #0, Min 1, Cur  2, Avg 3, Max 272
+#3 -> #2, Min 2, Cur 21, Avg 3, Max  69
+
+Resultado 2.2:
+#0 ID2392, P99, CPU0, I100, #1, ID2393, P99. CPU0, Cycles  9751
+#2 ID2393, P98, CPU1, I125, #3, ID2394, P98. CPU1, Cycles 10000
+#1 -> #0, Min 2, Cur  2, Avg 3, Max  78
+#3 -> #2, Min 2, Cur 20, Avg 3, Max 151
+
+Resultado 2.3:
+#0 ID2501, P99, CPU0, I100, #1, ID2502, P99. CPU0, Cycles 10000
+#2 ID2503, P98, CPU1, I125, #3, ID2504, P98. CPU1, Cycles  9945
+#1 -> #0, Min 1, Cur 22, Avg 3, Max 118
+#3 -> #2, Min 2, Cur  2, Avg 3, Max 161
+
+===========================================================================================
+
+Aplicação 03: Pmqtest
+sudo pmqtest -Sp99 -i100 -d0
+
+Resultado 3.1:
+#0 ID2678, P99, CPU0, I100, #1, ID2679, P99. CPU0, TO 0, Cycles 30080
+#2 ID2503, P99, CPU1, I125, #3, ID2504, P99. CPU1, TO 0, Cycles 32165
+#1 -> #0, Min 2, Cur 3, Avg 4, Max  86
+#3 -> #2, Min 2, Cur 3, Avg 4, Max 166
+
+Resultado 3.2:
+#0 ID2696, P99, CPU0, I100, #1, ID2697, P99. CPU0, TO 0, Cycles 30123
+#2 ID2698, P99, CPU1, I125, #3, ID2699, P99. CPU1, TO 0, Cycles 32079
+#1 -> #0, Min 2, Cur 4, Avg 4, Max 169
+#3 -> #2, Min 2, Cur 4, Avg 4, Max 154
+
+Resultado 3.3:
+#0 ID2717, P99, CPU0, I100, #1, ID2718, P99. CPU0, TO 0, Cycles 30145
+#2 ID2719, P99, CPU1, I125, #3, ID2720, P99. CPU1, TO 0, Cycles 32206
+#1 -> #0, Min 2, Cur 3, Avg 4, Max 156
+#3 -> #2, Min 2, Cur 3, Avg 4, Max 149
+
